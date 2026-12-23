@@ -1,32 +1,72 @@
 {
   "name": "dz-wilayas",
-  "version": "1.0.0",
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "exports": {
-    ".": {
-      "require": "./dist/index.cjs",
-      "import": "./dist/index.js"
-    }
-  },
-  "type": "commonjs",
-  "scripts": {
-    "build": "esbuild src/index.js --bundle --outfile=dist/index.js --format=esm && esbuild src/index.js --bundle --outfile=dist/index.cjs --format=cjs"
-  },
-  "devDependencies": {
-    "esbuild": "^0.25.5"
-  },
+  "version": "2.0.0",
+  "description": "Fast, typed data for Algeria's 69 wilayas, 552 dairas and 1541 communes, in Arabic, French and English.",
   "license": "MIT",
   "author": "Ayyoub",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ay-ub/dz-wilayas.git"
+    "url": "git+https://github.com/ay-ub/dz-wilayas.git"
   },
+  "bugs": {
+    "url": "https://github.com/ay-ub/dz-wilayas/issues"
+  },
+  "homepage": "https://github.com/ay-ub/dz-wilayas#readme",
   "keywords": [
     "dz",
     "algeria",
+    "algerie",
     "wilaya",
+    "wilayas",
+    "province",
     "algerian",
-    "data"
-  ]
+    "data",
+    "typescript"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.ar.md",
+    "README.fr.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "pnpm typecheck && pnpm test && pnpm build",
+    "prepublishOnly": "pnpm check"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
 }
