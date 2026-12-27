@@ -27,4 +27,6 @@ The workflow then:
 - publishes to npm with provenance,
 - creates the GitHub release, using the version's `CHANGELOG.md` section as the notes.
 
+If the version is already on npm (for example after a manual `npm publish`), the publish step is skipped and only the GitHub release is created.
+
 If a step fails, nothing after it runs. Fix the problem, delete the tag (`git tag -d vX.Y.Z && git push origin :vX.Y.Z`), and tag again.
