@@ -4,7 +4,12 @@ Releases are published by the [Release workflow](.github/workflows/release.yml) 
 
 ## One-time setup
 
-1. Create an npm **automation** access token on npmjs.com (Account → Access Tokens).
+1. Create an npm **granular access token** on npmjs.com (Account → Access Tokens → Generate New Token):
+   - check **Bypass two-factor authentication (2FA)**, so the workflow can publish without a 2FA code,
+   - leave **Allowed IP ranges** empty (GitHub runners change IPs),
+   - **Packages and scopes**: **Read and write**, limited to the `dz-wilayas` package only,
+   - **Organizations**: **No access**,
+   - **Expiration**: the longest allowed, and renew it before it expires.
 2. Add it to the GitHub repository as a secret named `NPM_TOKEN` (Settings → Secrets and variables → Actions).
 
 ## Each release
