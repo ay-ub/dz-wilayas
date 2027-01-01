@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.1.0] - 2027-01-01
 
 ### Added
 
@@ -55,5 +55,6 @@ See "Migrating from v1" in the README.
 
 Last v1 release, published before this changelog existed.
 
+[2.1.0]: https://github.com/ay-ub/dz-wilayas/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/ay-ub/dz-wilayas/compare/v1.0.2...v2.0.0
 [1.0.2]: https://www.npmjs.com/package/dz-wilayas/v/1.0.2
