@@ -9,19 +9,19 @@ on:
 
 permissions:
   contents: write # create the GitHub release
-  id-token: write # npm provenance
+  id-token: write # npm trusted publishing and provenance
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           standalone: true
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -56,6 +56,12 @@ jobs:
       - name: Test the built package
         run: pnpm test
 
+      # Trusted publishing (OIDC) needs npm 11.5.1 or later.
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      # Uses npm trusted publishing: no token or 2FA code is needed.
+      # Configure it once on npmjs.com (see RELEASING.md).
       # Skipped when this version was already published by hand.
       - name: Publish to npm
         run: |
@@ -64,10 +70,8 @@ jobs:
           if npm view "$name@$version" version > /dev/null 2>&1; then
             echo "$name@$version is already on npm, skipping publish."
           else
-            pnpm publish --no-git-checks --access public --provenance
+            npm publish --access public --ignore-scripts
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Create GitHub release
         run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag

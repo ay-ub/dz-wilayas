@@ -4,8 +4,18 @@ Releases are published by the [Release workflow](.github/workflows/release.yml) 
 
 ## One-time setup
 
-1. Create an npm **automation** access token on npmjs.com (Account → Access Tokens).
-2. Add it to the GitHub repository as a secret named `NPM_TOKEN` (Settings → Secrets and variables → Actions).
+The workflow publishes with npm **trusted publishing**: npm trusts this repository's workflow directly, so there is no token to create, store or renew, and no 2FA code is asked.
+
+On npmjs.com, open the `dz-wilayas` package → **Settings** → **Trusted Publisher** → **GitHub Actions**, and enter:
+
+| Field | Value |
+| --- | --- |
+| Organization or user | `ay-ub` |
+| Repository | `dz-wilayas` |
+| Workflow filename | `release.yml` |
+| Environment name | (leave empty) |
+
+No `NPM_TOKEN` secret is needed.
 
 ## Each release
 
@@ -24,7 +34,7 @@ The workflow then:
 
 - checks that the tag matches the `package.json` version,
 - runs the typecheck, tests and build,
-- publishes to npm with provenance,
+- publishes to npm through trusted publishing (with provenance),
 - creates the GitHub release, using the version's `CHANGELOG.md` section as the notes.
 
 If the version is already on npm (for example after a manual `npm publish`), the publish step is skipped and only the GitHub release is created.

@@ -13,7 +13,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 The methods are non-enumerable, so `JSON.stringify`, `Object.keys` and object spread still see plain data.
 
-## [2.0.0] - 2026-12-27
+## [2.0.0] - 2027-01-01
 
 A rewrite in TypeScript with the 2026 territorial division, dairas and communes.
 
