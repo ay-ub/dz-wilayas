@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2027-01-01
+
+### Added
+
+- `wilaya.getDairas()` and `wilaya.getCommunes()`: read a wilaya's dairas and communes straight from the wilaya object.
+- `daira.getCommunes()` and `daira.getWilaya()`: read a daira's communes and its wilaya straight from the daira object.
+
+The methods are non-enumerable, so `JSON.stringify`, `Object.keys` and object spread still see plain data.
+
 ## [2.0.0] - 2027-01-01
 
 A rewrite in TypeScript with the 2026 territorial division, dairas and communes.
@@ -46,5 +55,6 @@ See "Migrating from v1" in the README.
 
 Last v1 release, published before this changelog existed.
 
+[2.1.0]: https://github.com/ay-ub/dz-wilayas/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/ay-ub/dz-wilayas/compare/v1.0.2...v2.0.0
 [1.0.2]: https://www.npmjs.com/package/dz-wilayas/v/1.0.2

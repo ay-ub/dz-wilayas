@@ -54,6 +54,17 @@ export interface Wilaya {
   readonly parentCode?: WilayaCode;
   /** Other spellings of the name, also matched by name search. */
   readonly aliases?: readonly string[];
+  /**
+   * Returns the dairas of this wilaya, sorted by name.
+   * Same as `getDairas(wilaya.code)`.
+   * @example getWilaya(16)?.getDairas(); // the 13 dairas of Alger
+   */
+  getDairas(): readonly Daira[];
+  /**
+   * Returns the communes of this wilaya.
+   * Same as `getCommunes({ wilaya: wilaya.code })`.
+   */
+  getCommunes(): readonly Commune[];
 }
 
 /**
@@ -75,6 +86,14 @@ export interface Daira {
   readonly communeCount: number;
   /** Other spellings of the name, also matched by name search. */
   readonly aliases?: readonly string[];
+  /**
+   * Returns the communes of this daira.
+   * Same as `getCommunes({ daira: daira.id })`.
+   * @example getDaira("16-cheraga")?.getCommunes(); // 5 communes
+   */
+  getCommunes(): readonly Commune[];
+  /** Returns the wilaya this daira belongs to. */
+  getWilaya(): Wilaya;
 }
 
 /**
@@ -103,6 +122,18 @@ export interface Commune {
   /** Other spellings of the name, also matched by name search. */
   readonly aliases?: readonly string[];
 }
+
+/**
+ * A wilaya as stored in the data file, without its methods.
+ * @internal
+ */
+export type WilayaRecord = Omit<Wilaya, "getDairas" | "getCommunes">;
+
+/**
+ * A daira as stored in the data file, without its methods.
+ * @internal
+ */
+export type DairaRecord = Omit<Daira, "getCommunes" | "getWilaya">;
 
 /**
  * Compact storage format of a commune in the data file:

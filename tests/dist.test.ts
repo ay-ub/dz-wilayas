@@ -21,4 +21,11 @@ describe.skipIf(!existsSync(esmPath) || !existsSync(cjsPath))("dist", () => {
     expect(lib.getWilaya("6").name.fr).toBe("Béjaïa");
     expect(lib.findWilayaByName("الاغواط").code).toBe("03");
   });
+
+  it("chains wilaya → dairas → communes", async () => {
+    const lib = await import(esmPath);
+    const daira = lib.getWilaya(16).getDairas()[0];
+    expect(daira.wilayaCode).toBe("16");
+    expect(daira.getCommunes()).toHaveLength(daira.communeCount);
+  });
 });

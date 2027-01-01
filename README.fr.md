@@ -130,6 +130,31 @@ findDairasByName("Mansourah");                // Tlemcen, Bordj Bou Arreridj, Gh
 findDairasByName("Mansourah", { wilaya: 34 }); // Bordj Bou Arreridj seulement
 ```
 
+### D'une wilaya à ses daïras et communes
+
+Chaque objet wilaya et daïra a des méthodes qui renvoient ce qu'il contient, sans avoir à passer de code ou d'id :
+
+| Méthode | Renvoie | Équivaut à |
+| --- | --- | --- |
+| `wilaya.getDairas()` | `readonly Daira[]` | `getDairas(wilaya.code)` |
+| `wilaya.getCommunes()` | `readonly Commune[]` | `getCommunes({ wilaya: wilaya.code })` |
+| `daira.getCommunes()` | `readonly Commune[]` | `getCommunes({ daira: daira.id })` |
+| `daira.getWilaya()` | `Wilaya` | `getWilaya(daira.wilayaCode)` |
+
+```ts
+import { getWilaya } from "dz-wilayas";
+
+const alger = getWilaya(16);
+const dairas = alger?.getDairas();          // les 13 daïras d'Alger
+const communes = dairas?.[0].getCommunes(); // les communes de la première daïra
+
+for (const daira of getWilaya(31)?.getDairas() ?? []) {
+  console.log(daira.name.fr, daira.getCommunes().map((c) => c.name.fr));
+}
+```
+
+Les méthodes ne sont pas énumérables : `JSON.stringify`, `Object.keys` et `{ ...wilaya }` les ignorent, les objets restent donc des données simples.
+
 ### Communes
 
 Il y a 1541 communes. Chacune a un `id` formé du code de la wilaya et de son nom en français, le `dairaId` et le `wilayaCode` auxquels elle appartient, et son `onsCode`. Le code ONS est le code à quatre chiffres de la nomenclature à 48 wilayas : les communes rattachées à de nouvelles wilayas gardent leur ancien code, et 6 communes de l'ancienne wilaya d'El Bayadh n'en ont pas.

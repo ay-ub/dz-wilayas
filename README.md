@@ -130,6 +130,31 @@ findDairasByName("Mansourah");                // Tlemcen, Bordj Bou Arreridj, Gh
 findDairasByName("Mansourah", { wilaya: 34 }); // Bordj Bou Arreridj only
 ```
 
+### Going from a wilaya to its dairas and communes
+
+Every wilaya and daira object has methods that return its children, so you don't need to pass codes or ids around:
+
+| Method | Returns | Same as |
+| --- | --- | --- |
+| `wilaya.getDairas()` | `readonly Daira[]` | `getDairas(wilaya.code)` |
+| `wilaya.getCommunes()` | `readonly Commune[]` | `getCommunes({ wilaya: wilaya.code })` |
+| `daira.getCommunes()` | `readonly Commune[]` | `getCommunes({ daira: daira.id })` |
+| `daira.getWilaya()` | `Wilaya` | `getWilaya(daira.wilayaCode)` |
+
+```ts
+import { getWilaya } from "dz-wilayas";
+
+const alger = getWilaya(16);
+const dairas = alger?.getDairas();          // the 13 dairas of Alger
+const communes = dairas?.[0].getCommunes(); // the communes of the first daira
+
+for (const daira of getWilaya(31)?.getDairas() ?? []) {
+  console.log(daira.name.fr, daira.getCommunes().map((c) => c.name.fr));
+}
+```
+
+The methods are not enumerable: `JSON.stringify`, `Object.keys` and `{ ...wilaya }` leave them out, so the objects still serialize as plain data.
+
 ### Communes
 
 There are 1541 communes. Each one has an `id` made of the wilaya code and its French name, the `dairaId` and `wilayaCode` it belongs to, and its `onsCode`. The ONS code is the four-digit code from the 48-wilaya nomenclature: communes moved to newer wilayas keep their old code, and 6 communes of the former El Bayadh wilaya have none.

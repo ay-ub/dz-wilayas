@@ -1,4 +1,4 @@
-import type { Daira } from "../types";
+import type { DairaRecord } from "../types";
 
 /**
  * The dairas (districts) of Algeria, grouped by wilaya and sorted by name.
@@ -10,7 +10,7 @@ import type { Daira } from "../types";
  * French Wikipedia ("Daïras de la wilaya de …"). Older spellings are in `aliases`.
  * See THIRD_PARTY_NOTICES.md.
  */
-export const dairas: readonly Daira[] = [
+export const dairas: readonly DairaRecord[] = [
   // 01
   { id: "01-adrar", wilayaCode: "01", name: { ar: "أدرار", fr: "Adrar", en: "Adrar" }, communeCount: 3 },
   { id: "01-aoulef", wilayaCode: "01", name: { ar: "أولف", fr: "Aoulef", en: "Aoulef" }, communeCount: 4 },

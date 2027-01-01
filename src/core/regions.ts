@@ -1,4 +1,4 @@
-import { wilayas } from "../data/wilayas";
+import { wilayas } from "./wilayas";
 import type { Region, Wilaya } from "../types";
 
 const byRegion = new Map<string, Wilaya[]>();
