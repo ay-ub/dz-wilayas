@@ -1,4 +1,4 @@
-﻿name: Release
+name: Release
 
 # Runs when a version tag such as v2.0.0 is pushed.
 # Publishes the package to npm, then creates the GitHub release
