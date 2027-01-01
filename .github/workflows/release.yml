@@ -56,6 +56,12 @@ jobs:
       - name: Test the built package
         run: pnpm test
 
+      # Trusted publishing (OIDC) needs npm 11.5.1 or later.
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      # Uses npm trusted publishing: no token or 2FA code is needed.
+      # Configure it once on npmjs.com (see RELEASING.md).
       # Skipped when this version was already published by hand.
       - name: Publish to npm
         run: |
@@ -64,10 +70,8 @@ jobs:
           if npm view "$name@$version" version > /dev/null 2>&1; then
             echo "$name@$version is already on npm, skipping publish."
           else
-            pnpm publish --no-git-checks --access public --provenance
+            npm publish --access public --ignore-scripts
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Create GitHub release
         run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag
