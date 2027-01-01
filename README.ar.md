@@ -160,6 +160,39 @@ findDairasByName("Mansourah", { wilaya: 34 }); // برج بوعريريج فقط
 
 <div dir="rtl">
 
+### من الولاية إلى دوائرها وبلدياتها
+
+لكل كائن ولاية ودائرة دوال تُرجع ما يتبعه مباشرة، فلا حاجة لتمرير الرموز والمُعرّفات يدويًا:
+
+| الدالة | القيمة المُرجعة | تكافئ |
+| --- | --- | --- |
+| `wilaya.getDairas()` | `readonly Daira[]` | `getDairas(wilaya.code)` |
+| `wilaya.getCommunes()` | `readonly Commune[]` | `getCommunes({ wilaya: wilaya.code })` |
+| `daira.getCommunes()` | `readonly Commune[]` | `getCommunes({ daira: daira.id })` |
+| `daira.getWilaya()` | `Wilaya` | `getWilaya(daira.wilayaCode)` |
+
+</div>
+
+```ts
+import { getWilaya } from "dz-wilayas";
+
+const alger = getWilaya(16);
+const dairas = alger?.getDairas();          // دوائر الجزائر الـ 13
+const communes = dairas?.[0].getCommunes(); // بلديات أول دائرة
+
+for (const daira of getWilaya(31)?.getDairas() ?? []) {
+  console.log(daira.name.ar, daira.getCommunes().map((c) => c.name.ar));
+}
+```
+
+<div dir="rtl">
+
+هذه الدوال غير قابلة للتعداد (non-enumerable): لا تظهر في `JSON.stringify` ولا `Object.keys` ولا `{ ...wilaya }`، فتبقى الكائنات بيانات عادية عند تحويلها إلى JSON.
+
+</div>
+
+<div dir="rtl">
+
 ### البلديات
 
 عدد البلديات 1541. لكل بلدية مُعرّف `id` مكوّن من رمز الولاية واسمها بالفرنسية، و `dairaId` و `wilayaCode` اللذان تنتمي إليهما، و `onsCode`. رمز ONS هو الرمز ذو الأرقام الأربعة في تسمية الـ 48 ولاية: البلديات التي انتقلت إلى ولايات جديدة تحتفظ برمزها القديم، و6 بلديات من ولاية البيض سابقًا ليس لها رمز.

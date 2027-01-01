@@ -16,7 +16,7 @@ export {
   getDairaOrThrow,
   findDairasByName,
 } from "./core/dairas";
-export { dairas } from "./data/dairas";
+export { dairas } from "./core/dairas";
 export {
   getCommunes,
   getCommune,
@@ -26,7 +26,7 @@ export {
 } from "./core/communes";
 export { normalizeName } from "./utils/normalize";
 export { WilayaNotFoundError } from "./errors";
-export { wilayas } from "./data/wilayas";
+export { wilayas } from "./core/wilayas";
 
 export type {
   Commune,

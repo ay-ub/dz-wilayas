@@ -1,4 +1,4 @@
-import { wilayas } from "../data/wilayas";
+import { wilayas as wilayaRecords } from "../data/wilayas";
 import { WilayaNotFoundError } from "../errors";
 import type {
   FindByNameOptions,
@@ -8,8 +8,25 @@ import type {
   WilayaCodeInput,
 } from "../types";
 import { normalizeName } from "../utils/normalize";
+import { withMethods } from "../utils/methods";
+import { getCommunes } from "./communes";
+import { getDairas } from "./dairas";
 
 const LOCALES: readonly Locale[] = ["ar", "fr", "en"];
+
+/**
+ * The 69 wilayas, ordered by code. Each one has `getDairas()` and
+ * `getCommunes()` to read its dairas and communes directly.
+ */
+export const wilayas: readonly Wilaya[] = Object.freeze(
+  wilayaRecords.map(
+    (w): Wilaya =>
+      withMethods(w, {
+        getDairas: () => getDairas(w.code),
+        getCommunes: () => getCommunes({ wilaya: w.code }),
+      }),
+  ),
+);
 
 // Indexes are built once at load time so every lookup is O(1).
 const byCode = new Map<string, Wilaya>(wilayas.map((w) => [w.code, w]));

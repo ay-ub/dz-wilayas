@@ -1,4 +1,4 @@
-import type { Wilaya } from "../types";
+import type { WilayaRecord } from "../types";
 
 /**
  * The 69 wilayas of Algeria, ordered by official code.
@@ -8,7 +8,7 @@ import type { Wilaya } from "../types";
  * - 59–69: law 26-06 of 4 Apr 2026 (JO n° 25) and presidential decree
  *   26-206 (JO n° 40, Jun 2026). Their postal codes are not set yet.
  */
-export const wilayas: readonly Wilaya[] = [
+export const wilayas: readonly WilayaRecord[] = [
   {
     code: "01",
     name: { ar: "أدرار", fr: "Adrar", en: "Adrar" },

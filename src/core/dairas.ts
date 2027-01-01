@@ -1,4 +1,4 @@
-import { dairas } from "../data/dairas";
+import { dairas as dairaRecords } from "../data/dairas";
 import { WilayaNotFoundError } from "../errors";
 import type {
   Daira,
@@ -7,10 +7,26 @@ import type {
   WilayaCodeInput,
 } from "../types";
 import { normalizeName } from "../utils/normalize";
-import { toWilayaCode } from "./wilayas";
+import { withMethods } from "../utils/methods";
+import { getCommunes } from "./communes";
+import { getWilayaOrThrow, toWilayaCode } from "./wilayas";
 
 const LOCALES: readonly Locale[] = ["ar", "fr", "en"];
 const EMPTY: readonly Daira[] = Object.freeze([]);
+
+/**
+ * The dairas of Algeria, grouped by wilaya and sorted by name.
+ * Each one has `getCommunes()` and `getWilaya()`.
+ */
+export const dairas: readonly Daira[] = Object.freeze(
+  dairaRecords.map(
+    (d): Daira =>
+      withMethods(d, {
+        getCommunes: () => getCommunes({ daira: d.id }),
+        getWilaya: () => getWilayaOrThrow(d.wilayaCode),
+      }),
+  ),
+);
 
 interface DairaIndexes {
   byId: Map<string, Daira>;
