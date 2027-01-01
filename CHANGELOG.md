@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/).
 
-## [2.0.0] - 2026-12-27
+## [2.0.0] - 2027-01-01
 
 A rewrite in TypeScript with the 2026 territorial division, dairas and communes.
 
